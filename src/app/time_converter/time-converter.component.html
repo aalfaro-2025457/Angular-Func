@@ -1,0 +1,52 @@
+<div class="converter-container">
+  <h2>Google-Style Time Converter</h2>
+  
+  <div class="form-group">
+    <label for="value">Value to convert:</label>
+    <input 
+      type="number" 
+      id="value" 
+      [(ngModel)]="inputValue" 
+      placeholder="Enter value..." 
+      min="0"
+      (input)="processConversion()"
+    />
+  </div>
+
+  <div class="grid-units">
+    <div class="form-group">
+      <label for="sourceUnit">From:</label>
+      <select id="sourceUnit" [(ngModel)]="sourceUnit" (change)="processConversion()">
+        <option value="hours">Hours</option>
+        <option value="minutes">Minutes</option>
+        <option value="seconds">Seconds</option>
+        <option value="milliseconds">Milliseconds</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label for="targetUnit">To:</label>
+      <select id="targetUnit" [(ngModel)]="targetUnit" (change)="processConversion()">
+        <option value="hours">Hours</option>
+        <option value="minutes">Minutes</option>
+        <option value="seconds">Seconds</option>
+        <option value="milliseconds">Milliseconds</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button (click)="resetFields()" class="btn-secondary">Clear</button>
+  </div>
+
+  @if (errorMessage) {
+    <p class="error-msg">{{ errorMessage }}</p>
+  }
+
+  @if (conversionResult !== null && !errorMessage) {
+    <div class="result-box">
+      <h3>Result:</h3>
+      <p><strong>{{ inputValue }}</strong> {{ sourceUnit }} = <strong>{{ conversionResult }}</strong> {{ targetUnit }}</p>
+    </div>
+  }
+</div>
